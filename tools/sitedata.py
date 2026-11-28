@@ -1,6 +1,6 @@
 """Shared constants for the Monitoring provision static site generator."""
-VERSION = "v1"
-VERSION_DATE = "28 Nov 2026, 8:56 PM AEDT"
+VERSION = "v2"
+VERSION_DATE = "28 Nov 2026, 10:20 PM AEDT"
 VERSION_LABEL = f"{VERSION} · {VERSION_DATE}"
 
 SITE_NAME = "Monitoring provision"
@@ -11,7 +11,26 @@ PORTAL_HOME = "/"
 # Pages on this site: slug -> (menu title, h1)
 PAGES = [
     ("", "Home", "Monitoring provision"),
-    ("provision", "New provision", "New monitoring provision"),
+    ("provision", "New provision", "New provision"),
     ("how-it-works", "How it works", "How it works"),
     ("history", "History", "History"),
+]
+
+# Generated pages that are not top-nav items: slug -> (footer/menu title, h1)
+SUBPAGES = [
+    ("provision/monitoring", "New provision", "New monitoring provision"),
+]
+
+# Frozen and current versions for the History table. Do not rewrite older snapshot folders.
+HISTORY = [
+    (
+        "v1",
+        "28 Nov 2026, 8:56 PM AEDT",
+        "First build: Home, New provision (APIC-style mailto form at provision/), How it works, History. Dummy data only. Dry-run Ansible after email approval; nothing applied to AOAPIC.",
+    ),
+    (
+        "v2",
+        VERSION_DATE,
+        "Move the New provision form to provision/monitoring/. Add a provision index at provision/ that links to the Monitoring form. No redirects; existing /monitoring/provision/ links now land on the index.",
+    ),
 ]

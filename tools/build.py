@@ -40,9 +40,22 @@ def head(title: str, desc: str, noindex: bool = False) -> str:
 <body>"""
 
 
+def nav_current(slug: str, cur: str) -> bool:
+    if slug == cur:
+        return True
+    return bool(slug) and (cur == slug or cur.startswith(slug + "/"))
+
+
+def page_titles(slug: str) -> tuple[str, str]:
+    for s, m, t in list(PAGES) + list(SUBPAGES):
+        if s == slug:
+            return m, t
+    raise KeyError(slug)
+
+
 def topbar(cur: str) -> str:
     items = "".join(
-        f'<li><a href="{href(s)}"{" aria-current=\"page\"" if s == cur else ""}>{E(t)}</a></li>'
+        f'<li><a href="{href(s)}"{" aria-current=\"page\"" if nav_current(s, cur) else ""}>{E(t)}</a></li>'
         for s, t, _ in PAGES
     )
     items += f'<li><a href="{PORTAL_HOME}">Universal Portal</a></li>'
@@ -99,8 +112,7 @@ def tbl(headers: list[str], rows: list[list[str]]) -> str:
 
 
 def page_shell(slug: str, intro: str, page_menu: list[tuple[str, str]], body: str, *, comments=True, versions=True) -> str:
-    title = next(t for s, _, t in PAGES if s == slug)
-    mt = next(m for s, m, _ in PAGES if s == slug)
+    mt, title = page_titles(slug)
     ids = list(page_menu)
     if comments:
         ids.append(("comments", "Planning & comments"))
@@ -184,7 +196,29 @@ def home() -> str:
     ], body)
 
 
-def provision() -> str:
+
+def provision_index() -> str:
+    intro = (
+        "This section lists provision tools on this site. Open a page below to start a request."
+    )
+    pages = tbl(
+        ["Page", "What it is"],
+        [[
+            f'<a href="{href("provision/monitoring")}"><strong>Monitoring</strong></a>',
+            "APIC-style dialog to request monitoring for an ACI tenant on AOAPIC: a tenant monitoring policy, SNMP trap destination, syslog destination and a health-score threshold. Submit opens a prefilled email to the monitoring inbox. Nothing is stored in the browser and nothing is applied to the APIC.",
+        ]],
+    )
+    body = f"""
+<section class="card" id="pages"><h2>Pages</h2>
+<p>These are the pages under <code>/monitoring/provision/</code>. There are no other subpages in this folder yet.</p>
+{pages}
+</section>
+"""
+    return page_shell("provision", intro, [("pages", "Pages")], body)
+
+
+def provision_form() -> str:
+
     intro = (
         "Fill this APIC-style dialog, then Submit. Nothing is stored in the browser: your mail app "
         "opens a prefilled message to the monitoring inbox. Do not type passwords, community strings "
@@ -231,7 +265,7 @@ def provision() -> str:
 <p>The tenant name, policy names, documentation-range destinations, a health-score threshold and a notification email, sent from your registered address. Please never include passwords, community strings or APIC credentials. The community field is locked to the placeholder <code>{{{{ snmp_community }}}}</code>.</p>
 </section>
 """
-    return page_shell("provision", intro, [
+    return page_shell("provision/monitoring", intro, [
         ("form", "Create Monitoring provision"),
         ("what-happens", "What happens next"),
         ("data", "What you share"),
@@ -288,14 +322,18 @@ def how() -> str:
 
 
 def history_index() -> str:
+    rows = []
+    for ver, when, change in HISTORY:
+        label = f"<strong>{ver}</strong> (current)" if ver == VERSION else ver
+        rows.append([
+            label,
+            when,
+            change,
+            f'<a href="{href("history")}{ver}/">history/{ver}/</a>',
+        ])
     t = tbl(
         ["Version", "Date (Melbourne)", "Change", "Snapshot"],
-        [[
-            f"<strong>{VERSION}</strong> (current)",
-            VERSION_DATE,
-            "First build: Home, New provision (APIC-style mailto form), How it works, History. Dummy data only. Dry-run Ansible after email approval; nothing applied to AOAPIC.",
-            f'<a href="{href("history")}{VERSION}/">history/{VERSION}/</a>',
-        ]],
+        rows,
     )
     return (head("History", "Version history") + topbar("history") + f"""
 <main><p class="kicker">{E(SITE_NAME)}</p><h1>History</h1>
@@ -305,17 +343,29 @@ ol_PLACEHOLDER
 </main>""".replace("ol_PLACEHOLDER", menu([("versions", "Versions")])) + foot("History"))
 
 
+def write_page(slug: str, content: str, root: Path | None = None) -> None:
+    dest = (root or ROOT)
+    d = dest / slug if slug else dest
+    d.mkdir(parents=True, exist_ok=True)
+    (d / "index.html").write_text(content, encoding="utf-8")
+
+
 def main() -> None:
-    out = {"": home(), "provision": provision(), "how-it-works": how()}
+    out = {
+        "": home(),
+        "provision": provision_index(),
+        "provision/monitoring": provision_form(),
+        "how-it-works": how(),
+    }
     for slug, content in out.items():
-        d = ROOT / slug if slug else ROOT
-        d.mkdir(parents=True, exist_ok=True)
-        (d / "index.html").write_text(content, encoding="utf-8")
+        write_page(slug, content)
     (ROOT / "history").mkdir(exist_ok=True)
     (ROOT / "history" / "index.html").write_text(history_index(), encoding="utf-8")
+    # Write a snapshot for the current version only. Never overwrite older folders such as history/v1.
     snap = ROOT / "history" / VERSION
-    snap.mkdir(parents=True, exist_ok=True)
-    (snap / "index.html").write_text(out[""], encoding="utf-8")
+    write_page("", out[""], snap)
+    write_page("provision", out["provision"], snap)
+    write_page("provision/monitoring", out["provision/monitoring"], snap)
     nf = head("Not found", "Page not found", True) + topbar("") + f'<main><h1>Page not found</h1><p>Try the <a href="{href("")}">home page</a>.</p></main>' + foot("Not found")
     (ROOT / "404.html").write_text(nf, encoding="utf-8")
     (ROOT / "robots.txt").write_text("User-agent: *\nAllow: /\n", encoding="utf-8")

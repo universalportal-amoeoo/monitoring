@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Monitoring provision · Monitoring provision</title>
+<meta name="description" content="Request monitoring for an ACI tenant on AOAPIC (Cisco DevNet Always-On APIC 6.1(4h)): a tenant monitoring policy, SNMP trap destination, syslog destin">
+<link rel="stylesheet" href="/monitoring/assets/style.css">
+</head>
+<body><header class="topbar"><div class="in">
+<a class="brand" href="/monitoring/">Monitoring provision</a><span class="testflag">DEMO</span>
+<nav aria-label="Site"><ol class="site-menu"><li><a href="/monitoring/" aria-current="page">Home</a></li><li><a href="/monitoring/provision/">New provision</a></li><li><a href="/monitoring/how-it-works/">How it works</a></li><li><a href="/monitoring/history/">History</a></li><li><a href="/">Universal Portal</a></li></ol></nav>
+</div></header>
+<div class="uvbar">Unique visitors (this page): <span class="uv"><b class="uvc">…</b></span></div>
+<main>
+<p class="kicker">Monitoring provision</p>
+<h1>Monitoring provision</h1>
+<p class="ver"><a href="/monitoring/history/">v2 · 28 Nov 2026, 10:20 PM AEDT</a></p>
+<p class="lede">Request monitoring for an ACI tenant on AOAPIC (Cisco DevNet Always-On APIC 6.1(4h)): a tenant monitoring policy, SNMP trap destination, syslog destination and a health-score threshold. This is a static site. The form opens a prefilled email; nothing is applied to the APIC.</p>
+<ol class="page-menu" aria-label="On this page"><li><a href="#about">What this site is</a></li><li><a href="#features">What you can do</a></li><li><a href="#example">Example values (dummy)</a></li><li><a href="#start">Start here</a></li><li><a href="#not-collected">Not collected</a></li><li><a href="#comments">Planning &amp; comments</a></li><li><a href="#versions">Versions</a></li></ol>
+
+<section class="card" id="about"><h2>What this site is</h2>
+<p>Monitoring provision sits next to <a href="/">Universal Portal</a>. A registered user with the <strong>requester</strong> privilege (or higher) and at least <strong>1 token</strong> can ask for monitoring objects on an ACI tenant in the shared Always-On sandbox. AOAPIC is Cisco’s shared simulator, so objects created there can be wiped or changed by other users.</p>
+<p>This site does not talk to the APIC. Submit sends email only. After Aung approves, the operator kit builds a <strong>dry-run</strong> Ansible model. Nothing is applied.</p>
+<div class="notice"><span class="test">DEMO / TEST MODE.</span> Example rows on this site are dummy data. Destinations use documentation IPv4 ranges only. Community strings and APIC passwords are placeholders such as <code>{{ snmp_community }}</code> and <code>{{ apic_password }}</code>.</div>
+</section>
+<section class="card" id="features"><h2>What you can do</h2><div class="tblwrap"><table class="sortable"><thead><tr><th>#</th><th>Feature</th><th>How it works</th><th>Status</th><th>Page</th></tr></thead><tbody><tr><td>1</td><td>New provision</td><td>APIC-style dialog; Submit opens a prefilled email to the monitoring inbox</td><td>Ready (email handler is a stub)</td><td><a href="/monitoring/provision/">New provision</a></td></tr><tr><td>2</td><td>Eligibility</td><td>Registered Universal Portal account, privilege requester or higher, at least 1 token</td><td>Described; live registry check is not wired yet</td><td><a href="/monitoring/how-it-works/">How it works</a></td></tr><tr><td>3</td><td>Approval</td><td>Aung approves or denies by email (APPROVE / DENY). Only his registered approval address counts</td><td>Ready (email)</td><td><a href="/monitoring/how-it-works/">How it works</a></td></tr><tr><td>4</td><td>Dry-run models</td><td>After approval, Ansible (cisco.aci) models are generated with placeholder credentials</td><td>Ready (not applied)</td><td><a href="/monitoring/how-it-works/">How it works</a></td></tr></tbody></table></div></section>
+<section class="card" id="example"><h2>Example values (dummy)</h2>
+<p>These rows are samples for the form, not a live request and not a live inventory. Real request history is not collected on this site.</p>
+<div class="tblwrap"><table class="sortable"><thead><tr><th>Field</th><th>Example (dummy)</th><th>Notes</th></tr></thead><tbody><tr><td>account</td><td>UP-0001</td><td>Dummy Universal Portal account ID</td></tr><tr><td>tenant_name</td><td>demo-tenant</td><td>Dummy tenant name; not a live AOAPIC tenant list</td></tr><tr><td>monitoring_policy</td><td>mon-demo</td><td>Dummy policy name</td></tr><tr><td>snmp_trap_destination</td><td>198.51.100.10</td><td>Documentation range 198.51.100.0/24 (RFC 5737)</td></tr><tr><td>snmp_community</td><td><code>{{ snmp_community }}</code></td><td>Placeholder only; never type a real community</td></tr><tr><td>syslog_group</td><td>slg-demo</td><td>Dummy syslog destination group</td></tr><tr><td>syslog_destination</td><td>203.0.113.20</td><td>Documentation range 203.0.113.0/24 (RFC 5737)</td></tr><tr><td>syslog_severity</td><td>warnings</td><td>One of the APIC syslog severity values</td></tr><tr><td>health_score_threshold</td><td>70</td><td>Dummy threshold (1–100)</td></tr><tr><td>fault_notification_email</td><td>ops@example.com</td><td>Dummy example.com address</td></tr></tbody></table></div></section>
+<section class="card" id="start"><h2>Start here</h2>
+<ol>
+<li>Have an Active account on <a href="/">Universal Portal</a> with privilege requester or higher and at least 1 token.</li>
+<li>Open <a href="/monitoring/provision/">New provision</a>, fill the dialog and press Submit. Your mail app opens a message to <code>calamaro+monitoring@mail.grokbot.com</code> with the subject <code>MONITORING &lt;UP-account-id&gt;</code>.</li>
+<li>Aung reviews the request by email and replies APPROVE or DENY. You and he both get a status update. If approved, a dry-run model is produced; nothing is written to AOAPIC.</li>
+</ol></section>
+<section class="card" id="not-collected"><h2>Not collected</h2>
+<ul>
+<li><strong>Live request history:</strong> not collected. This site has no backend and does not list real requests.</li>
+<li><strong>Giscus comments:</strong> not configured. The monitoring repo needs Discussions enabled and its ids set in <code>config.js</code>.</li>
+<li><strong>Visitor counts:</strong> not collected. No collector is connected yet; GoatCounter needs a site code in <code>config.js</code>.</li>
+<li><strong>Live tenant list or account registry:</strong> not collected on this site. Eligibility is checked later by the email flow once that hook is wired.</li>
+</ul></section>
+
+<section class="card" id="comments">
+<h2>Planning &amp; comments</h2>
+<div id="comments-mount"></div>
+</section><section class="card" id="versions">
+<h2>Versions</h2>
+<p>This is <strong>v2 · 28 Nov 2026, 10:20 PM AEDT</strong> (Melbourne time). Snapshots are under <a href="/monitoring/history/">history/</a>.</p>
+</section>
+</main>
+<footer>
+<p class="meta">Page: <strong>Home</strong> · Version: <strong>v2 · 28 Nov 2026, 10:20 PM AEDT</strong></p>
+<p class="meta">Monitoring provision is a static site. It stores no accounts, passwords, community strings or APIC credentials. Requests go by email and are approved by a person. Dummy examples use documentation IPv4 ranges (198.51.100.0/24, 203.0.113.0/24) and example.com addresses. Folder links end with <code>/</code>.</p>
+</footer>
+<script src="/monitoring/config.js"></script>
+<script src="/monitoring/assets/sort.js"></script>
+<script src="/monitoring/assets/site.js"></script>
+</body>
+</html>
