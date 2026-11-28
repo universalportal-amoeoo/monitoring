@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How it works · Monitoring provision</title>
+<meta name="description" content="From a registered Universal Portal account to a dry-run monitoring model: one request, one approval by Aung, and nothing applied to AOAPIC.">
+<link rel="stylesheet" href="/monitoring/assets/style.css">
+</head>
+<body><header class="topbar"><div class="in">
+<a class="brand" href="/monitoring/">Monitoring provision</a><span class="testflag">DEMO</span>
+<nav aria-label="Site"><ol class="site-menu"><li><a href="/monitoring/">Home</a></li><li><a href="/monitoring/provision/">New provision</a></li><li><a href="/monitoring/how-it-works/" aria-current="page">How it works</a></li><li><a href="/monitoring/history/">History</a></li><li><a href="/">Universal Portal</a></li></ol></nav>
+</div></header>
+<div class="uvbar">Unique visitors (this page): <span class="uv"><b class="uvc">…</b></span></div>
+<main>
+<p class="kicker">Monitoring provision</p>
+<h1>How it works</h1>
+<p class="ver"><a href="/monitoring/history/">v1 · 28 Nov 2026, 8:56 PM AEDT</a></p>
+<p class="lede">From a registered Universal Portal account to a dry-run monitoring model: one request, one approval by Aung, and nothing applied to AOAPIC.</p>
+<ol class="page-menu" aria-label="On this page"><li><a href="#flow">Flow diagram</a></li><li><a href="#steps">Step by step</a></li><li><a href="#rules">Rules the flow enforces</a></li><li><a href="#comments">Planning &amp; comments</a></li><li><a href="#versions">Versions</a></li></ol>
+
+<section class="card" id="flow"><h2>Flow diagram</h2><figure><svg viewBox="0 0 960 250" role="img" aria-label="Six step flow from eligibility to a dry-run model" xmlns="http://www.w3.org/2000/svg" font-family="Arial,sans-serif" font-size="14"><defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#4a4a4a"/></marker></defs>
+<rect x="20" y="40" width="190" height="70" fill="#e2e2e2" stroke="#9a9a9a"/><text x="115" y="70" text-anchor="middle" fill="#3f3f3f">1 Portal account</text><text x="115" y="90" text-anchor="middle" fill="#6b6b6b" font-size="11">requester+ · ≥1 token</text>
+<line x1="210" y1="75" x2="253" y2="75" stroke="#4a4a4a" stroke-width="2" marker-end="url(#a)"/>
+<rect x="255" y="40" width="190" height="70" fill="#e9f6f8" stroke="#9a9a9a"/><text x="350" y="70" text-anchor="middle" fill="#3f3f3f">2 New provision</text><text x="350" y="90" text-anchor="middle" fill="#6b6b6b" font-size="11">mailto MONITORING</text>
+<line x1="445" y1="75" x2="488" y2="75" stroke="#4a4a4a" stroke-width="2" marker-end="url(#a)"/>
+<rect x="490" y="40" width="190" height="70" fill="#e9f6f8" stroke="#9a9a9a"/><text x="585" y="70" text-anchor="middle" fill="#3f3f3f">3 Parse request</text><text x="585" y="90" text-anchor="middle" fill="#6b6b6b" font-size="11">key: value body</text>
+<line x1="680" y1="75" x2="723" y2="75" stroke="#4a4a4a" stroke-width="2" marker-end="url(#a)"/>
+<rect x="725" y="40" width="190" height="70" fill="#e9f6f8" stroke="#9a9a9a"/><text x="820" y="70" text-anchor="middle" fill="#3f3f3f">4 Aung approves</text><text x="820" y="90" text-anchor="middle" fill="#6b6b6b" font-size="11">APPROVE or DENY</text>
+<line x1="820" y1="110" x2="820" y2="138" stroke="#4a4a4a" stroke-width="2" marker-end="url(#a)"/>
+<rect x="585" y="145" width="190" height="62" fill="#e2e2e2" stroke="#9a9a9a"/><text x="680" y="182" text-anchor="middle" fill="#3f3f3f">5 Dry-run models</text>
+<line x1="585" y1="176" x2="543" y2="176" stroke="#4a4a4a" stroke-width="2" marker-end="url(#a)"/>
+<rect x="350" y="145" width="190" height="62" fill="#e2e2e2" stroke="#9a9a9a"/><text x="445" y="174" text-anchor="middle" fill="#3f3f3f">6 Not applied</text><text x="445" y="192" text-anchor="middle" fill="#6b6b6b" font-size="11">nothing written to AOAPIC</text>
+<text x="20" y="235" fill="#6b6b6b" font-size="12">Teal boxes = the monitoring email flow. Step 4 is a decision only Aung can make, from his registered approval address.</text>
+</svg><figcaption>Original schematic.</figcaption></figure></section>
+<section class="card" id="steps"><h2>Step by step</h2><div class="tblwrap"><table class="sortable"><thead><tr><th>#</th><th>Step</th><th>Who</th><th>Channel</th><th>Result</th></tr></thead><tbody><tr><td>1</td><td>Be eligible</td><td>You</td><td>Registered on <a href="/">Universal Portal</a>: Active, privilege requester or higher, at least 1 token</td><td>Account ready to request</td></tr><tr><td>2</td><td>Submit a request</td><td>You</td><td>Form on this site opens email to <code>calamaro+monitoring@mail.grokbot.com</code>, subject <code>MONITORING &lt;UP-account-id&gt;</code>, key: value body</td><td>Request arrives in the inbox</td></tr><tr><td>3</td><td>Parse and record</td><td>Operator kit</td><td>parse_monitoring.py reads the email; no APIC call</td><td>Request record; invalid destinations or real community strings are rejected</td></tr><tr><td>4</td><td>Approve or deny</td><td>Aung</td><td>Email <code>APPROVE</code> or <code>DENY</code> from his registered approval address only</td><td>Decision recorded; any other sender is ignored</td></tr><tr><td>5</td><td>Dry-run models</td><td>Operator kit</td><td>Ansible (cisco.aci) playbook with <code>{{ apic_host }}</code>, <code>{{ apic_username }}</code>, <code>{{ apic_password }}</code>, <code>{{ snmp_community }}</code></td><td>Model files only</td></tr><tr><td>6</td><td>Apply step</td><td>Nobody (this flow)</td><td>Not switched on</td><td>Nothing is written to AOAPIC</td></tr></tbody></table></div></section>
+<section class="card" id="rules"><h2>Rules the flow enforces</h2>
+<ul>
+<li>Only a Universal Portal account that is <strong>Active</strong>, has the <strong>requester</strong> privilege or higher (requester, approver, admin) and has at least 1 token is meant to open a request. The live registry check is not wired yet.</li>
+<li>SNMP and syslog destinations must be in the documentation ranges <code>198.51.100.0/24</code> or <code>203.0.113.0/24</code>. Private lab addresses are rejected.</li>
+<li>The SNMP community in the request must be the placeholder <code>{{ snmp_community }}</code>. Real community strings are rejected.</li>
+<li>Only Aung’s approval, sent from his registered approval address, counts. The same words from anyone else are ignored and flagged.</li>
+<li>Nothing is applied to the APIC. AOAPIC is a shared sandbox that may be wiped. Approved requests stop at a dry-run model.</li>
+</ul></section>
+
+<section class="card" id="comments">
+<h2>Planning &amp; comments</h2>
+<div id="comments-mount"></div>
+</section><section class="card" id="versions">
+<h2>Versions</h2>
+<p>This is <strong>v1 · 28 Nov 2026, 8:56 PM AEDT</strong> (Melbourne time). Snapshots are under <a href="/monitoring/history/">history/</a>.</p>
+</section>
+</main>
+<footer>
+<p class="meta">Page: <strong>How it works</strong> · Version: <strong>v1 · 28 Nov 2026, 8:56 PM AEDT</strong></p>
+<p class="meta">Monitoring provision is a static site. It stores no accounts, passwords, community strings or APIC credentials. Requests go by email and are approved by a person. Dummy examples use documentation IPv4 ranges (198.51.100.0/24, 203.0.113.0/24) and example.com addresses. Folder links end with <code>/</code>.</p>
+</footer>
+<script src="/monitoring/config.js"></script>
+<script src="/monitoring/assets/sort.js"></script>
+<script src="/monitoring/assets/site.js"></script>
+</body>
+</html>
