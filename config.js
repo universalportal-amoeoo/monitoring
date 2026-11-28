@@ -4,8 +4,13 @@ window.PORTAL_CONFIG = {
   base: "/monitoring",
   monitoringTo: "calamaro+monitoring@mail.grokbot.com",
   portalHome: "/",
-  /* Giscus (comments). Fill after the monitoring repo exists, enable Discussions on it and run https://giscus.app for the ids. */
-  giscus: { repo: "", repoId: "", category: "Announcements", categoryId: "" },
+  /* Giscus comments: Discussions on this repo, Announcements category, mapped by pathname. */
+  giscus: {
+    repo: "universalportal-amoeoo/monitoring",
+    repoId: "R_kgDOV_IvTA",
+    category: "Announcements",
+    categoryId: "DIC_kwDOV_IvTM4DMKnV"
+  },
   /* GoatCounter site code. Empty = off (visitor counts stay "not collected"). */
   goatcounter: ""
 };
