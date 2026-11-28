@@ -10,14 +10,15 @@ Eligible requesters are registered Universal Portal users with privilege **reque
 
 ## Layout
 ```
-index.html              Home
-provision/              New provision (APIC-style dialog, mailto MONITORING <UP-account-id>)
-how-it-works/           Flow, rules, dry-run only
-history/                Version table; history/v1/ snapshot of Home
-config.js               public config: mailbox, Giscus ids, GoatCounter code (all optional, no secrets)
-assets/                 style.css, sort.js (table sorting), site.js
-tools/                  build.py, linkcheck.py, shots.py
-data/visitors.json      empty visitor data ("not collected")
+index.html                     Home
+provision/                     Section index (lists subpages)
+provision/monitoring/          New provision form (APIC-style dialog, mailto MONITORING <UP-account-id>)
+how-it-works/                  Flow, rules, dry-run only
+history/                       Version table; history/v1/ and history/v2/ are frozen; history/v3/ snapshots Home, the provision index and the form
+config.js                      public config: mailbox, Giscus ids, GoatCounter code, client-side gate hash (all optional, no secrets)
+assets/                        style.css, sort.js (table sorting), site.js, gate.js
+tools/                         build.py, linkcheck.py, shots.py
+data/visitors.json             empty visitor data ("not collected")
 ```
 
 Asset and page links use the `/monitoring/` prefix so they resolve on GitHub project Pages. The numbered menu also links to Universal Portal home (`/`).

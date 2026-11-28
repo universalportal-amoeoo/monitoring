@@ -15,10 +15,14 @@ OUT.mkdir(exist_ok=True)
 FL = ["google-chrome", "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars"]
 PAGES = [
     ("", "home", 2800),
-    ("provision", "provision", 2600),
+    ("provision", "provision", 1600),
+    ("provision/monitoring", "provision-monitoring", 2600),
     ("how-it-works", "how-it-works", 2200),
-    ("history", "history", 900),
+    ("history", "history", 1400),
     ("history/v1", "history-v1", 2800),
+    ("history/v2", "history-v2", 2800),
+    ("history/v3", "history-v3", 2800),
+    ("history/v3/provision", "history-v3-provision", 1600),
 ]
 for slug, name, h in PAGES:
     url = f"{BASE}/{slug}/" if slug else f"{BASE}/"

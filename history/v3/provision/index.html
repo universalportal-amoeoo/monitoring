@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>New provision · Monitoring provision</title>
+<meta name="description" content="This section lists provision tools on this site. Open a page below to start a request.">
+<link rel="stylesheet" href="/monitoring/assets/style.css">
+<script>(function(){try{if(sessionStorage.getItem('up-gate')==='1')document.documentElement.classList.add('unlocked')}catch(e){}document.documentElement.classList.add('gate-on');})();</script>
+<style>html.gate-on:not(.unlocked) body>*:not(#site-gate){display:none!important}html.gate-on:not(.unlocked) body{margin:0;background:#e8e8e8}html.unlocked #site-gate{display:none!important}</style>
+</head>
+<body>
+<div id="site-gate" role="dialog" aria-labelledby="gate-title" aria-modal="true">
+<div class="gate-card">
+<div class="hd" id="gate-title">Sign in</div>
+<div class="bd">
+<p class="small">The login screen only hides pages in the browser; it is not real security.</p>
+<form id="gate-form">
+<label>Username <input type="text" name="user" autocomplete="username" required maxlength="80"></label>
+<label>Password <input type="password" name="pass" autocomplete="current-password" required maxlength="200"></label>
+<p id="gate-err" hidden>That username or password is not right.</p>
+<div class="ft"><button type="submit" class="btn go" style="margin-left:0">Sign in</button></div>
+</form>
+</div>
+</div>
+</div>
+<header class="topbar"><div class="in">
+<a class="brand" href="/monitoring/">Monitoring provision</a><span class="testflag">DEMO</span>
+<nav aria-label="Site"><ol class="site-menu"><li><a href="/monitoring/">Home</a></li><li><a href="/monitoring/provision/" aria-current="page">New provision</a></li><li><a href="/monitoring/how-it-works/">How it works</a></li><li><a href="/monitoring/history/">History</a></li><li><a href="/">Universal Portal</a></li><li><a href="#gate-logout" id="gate-logout">Log out</a></li></ol></nav>
+</div></header>
+<div class="uvbar">Unique visitors (this page): <span class="uv"><b class="uvc">…</b></span></div>
+<main>
+<p class="kicker">Monitoring provision</p>
+<h1>New provision</h1>
+<p class="ver"><a href="/monitoring/history/">v3 · 28 Nov 2026, 10:28 PM AEDT</a></p>
+<p class="lede">This section lists provision tools on this site. Open a page below to start a request.</p>
+<ol class="page-menu" aria-label="On this page"><li><a href="#pages">Pages</a></li><li><a href="#comments">Planning &amp; comments</a></li><li><a href="#versions">Versions</a></li></ol>
+
+<section class="card" id="pages"><h2>Pages</h2>
+<p>These are the pages under <code>/monitoring/provision/</code>. There are no other subpages in this folder yet.</p>
+<div class="tblwrap"><table class="sortable"><thead><tr><th>Page</th><th>What it is</th></tr></thead><tbody><tr><td><a href="/monitoring/provision/monitoring/"><strong>Monitoring</strong></a></td><td>APIC-style dialog to request monitoring for an ACI tenant on AOAPIC: a tenant monitoring policy, SNMP trap destination, syslog destination and a health-score threshold. Submit opens a prefilled email to the monitoring inbox. Nothing is stored in the browser and nothing is applied to the APIC.</td></tr></tbody></table></div>
+</section>
+
+<section class="card" id="comments">
+<h2>Planning &amp; comments</h2>
+<div id="comments-mount"></div>
+</section><section class="card" id="versions">
+<h2>Versions</h2>
+<p>This is <strong>v3 · 28 Nov 2026, 10:28 PM AEDT</strong> (Melbourne time). Snapshots are under <a href="/monitoring/history/">history/</a>.</p>
+</section>
+</main>
+<footer>
+<p class="meta">Page: <strong>New provision</strong> · Version: <strong>v3 · 28 Nov 2026, 10:28 PM AEDT</strong></p>
+<p class="meta">Monitoring provision is a static site. It stores no accounts, passwords, community strings or APIC credentials. Requests go by email and are approved by a person. Dummy examples use documentation IPv4 ranges (198.51.100.0/24, 203.0.113.0/24) and example.com addresses. Folder links end with <code>/</code>.</p>
+</footer>
+<script src="/monitoring/config.js"></script>
+<script src="/monitoring/assets/gate.js"></script>
+<script src="/monitoring/assets/sort.js"></script>
+<script src="/monitoring/assets/site.js"></script>
+</body>
+</html>
