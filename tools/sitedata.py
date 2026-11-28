@@ -1,6 +1,6 @@
 """Shared constants for the Monitoring provision static site generator."""
-VERSION = "v1"
-VERSION_DATE = "28 Nov 2026, 8:56 PM AEDT"
+VERSION = "v2"
+VERSION_DATE = "28 Nov 2026, 10:21 PM AEDT"
 VERSION_LABEL = f"{VERSION} · {VERSION_DATE}"
 
 SITE_NAME = "Monitoring provision"

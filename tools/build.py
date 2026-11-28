@@ -26,6 +26,26 @@ def asset(path: str) -> str:
     return f"{BASE}/{path.lstrip('/')}"
 
 
+GATE_HEAD = """<script>(function(){try{if(sessionStorage.getItem('up-gate')==='1')document.documentElement.classList.add('unlocked')}catch(e){}document.documentElement.classList.add('gate-on');})();</script>
+<style>html.gate-on:not(.unlocked) body>*:not(#site-gate){display:none!important}html.gate-on:not(.unlocked) body{margin:0;background:#e8e8e8}html.unlocked #site-gate{display:none!important}</style>
+"""
+GATE_HTML = """<div id="site-gate" role="dialog" aria-labelledby="gate-title" aria-modal="true">
+<div class="gate-card">
+<div class="hd" id="gate-title">Sign in</div>
+<div class="bd">
+<p class="small">The login screen only hides pages in the browser; it is not real security.</p>
+<form id="gate-form">
+<label>Username <input type="text" name="user" autocomplete="username" required maxlength="80"></label>
+<label>Password <input type="password" name="pass" autocomplete="current-password" required maxlength="200"></label>
+<p id="gate-err" hidden>That username or password is not right.</p>
+<div class="ft"><button type="submit" class="btn go" style="margin-left:0">Sign in</button></div>
+</form>
+</div>
+</div>
+</div>
+"""
+
+
 def head(title: str, desc: str, noindex: bool = False) -> str:
     robots = '<meta name="robots" content="noindex">\n' if noindex else ""
     return f"""<!DOCTYPE html>
@@ -36,8 +56,9 @@ def head(title: str, desc: str, noindex: bool = False) -> str:
 <title>{E(title)} · {SITE_NAME}</title>
 <meta name="description" content="{E(desc)}">
 {robots}<link rel="stylesheet" href="{asset('assets/style.css')}">
-</head>
-<body>"""
+{GATE_HEAD}</head>
+<body>
+{GATE_HTML}"""
 
 
 def topbar(cur: str) -> str:
@@ -46,6 +67,7 @@ def topbar(cur: str) -> str:
         for s, t, _ in PAGES
     )
     items += f'<li><a href="{PORTAL_HOME}">Universal Portal</a></li>'
+    items += '<li><a href="#gate-logout" id="gate-logout">Log out</a></li>'
     return f"""<header class="topbar"><div class="in">
 <a class="brand" href="{href('')}">{SITE_NAME}</a><span class="testflag">DEMO</span>
 <nav aria-label="Site"><ol class="site-menu">{items}</ol></nav>
@@ -67,6 +89,7 @@ def foot(page_title: str) -> str:
 <p class="meta">{FOOT_NOTE}</p>
 </footer>
 <script src="{asset('config.js')}"></script>
+<script src="{asset('assets/gate.js')}"></script>
 <script src="{asset('assets/sort.js')}"></script>
 <script src="{asset('assets/site.js')}"></script>
 </body>
@@ -174,6 +197,9 @@ def home() -> str:
 <li><strong>Visitor counts:</strong> not collected. No collector is connected yet; GoatCounter needs a site code in <code>config.js</code>.</li>
 <li><strong>Live tenant list or account registry:</strong> not collected on this site. Eligibility is checked later by the email flow once that hook is wired.</li>
 </ul></section>
+<section class="card" id="faq"><h2>FAQ</h2>
+<p>The login screen only hides pages in the browser; it is not real security.</p>
+</section>
 """
     return page_shell("", intro, [
         ("about", "What this site is"),
@@ -181,6 +207,7 @@ def home() -> str:
         ("example", "Example values (dummy)"),
         ("start", "Start here"),
         ("not-collected", "Not collected"),
+        ("faq", "FAQ"),
     ], body)
 
 
@@ -293,8 +320,14 @@ def history_index() -> str:
         [[
             f"<strong>{VERSION}</strong> (current)",
             VERSION_DATE,
-            "First build: Home, New provision (APIC-style mailto form), How it works, History. Dummy data only. Dry-run Ansible after email approval; nothing applied to AOAPIC.",
+            "Client-side login gate on every page (including history snapshots and 404). A Log out link is in the menu. The login screen only hides pages in the browser; it is not real security.",
             f'<a href="{href("history")}{VERSION}/">history/{VERSION}/</a>',
+        ],
+        [
+            "v1",
+            "28 Nov 2026, 8:56 PM AEDT",
+            "First build: Home, New provision (APIC-style mailto form), How it works, History. Dummy data only. Dry-run Ansible after email approval; nothing applied to AOAPIC.",
+            f'<a href="{href("history")}v1/">history/v1/</a>',
         ]],
     )
     return (head("History", "Version history") + topbar("history") + f"""
